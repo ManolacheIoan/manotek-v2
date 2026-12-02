@@ -56,6 +56,7 @@ export const site = {
 
 export const nav = [
   { label: "Servicii", href: "#servicii" },
+  { label: "Portofoliu", href: "#portofoliu" },
   { label: "Metoda", href: "#metoda" },
   { label: "Cum lucrăm", href: "#proces" },
   { label: "Pachete", href: "#pachete" },
@@ -93,6 +94,8 @@ export const hero = {
   primaryCta: "Cere un audit gratuit",
   secondaryCta: "Vezi cum lucrez",
   secondaryHref: "#metoda",
+  portfolioCta: "Vezi portofoliul",
+  portfolioHref: "#portofoliu",
   audienceLabel: "Lucrez cu",
   audience: [
     "Restaurante",
@@ -605,37 +608,246 @@ export const lowestPrice = Math.min(
   ),
 );
 
-/* ───────────── Portofoliu ───────────── */
+/* ───────────── Portofoliu: site-uri demo ───────────── */
+
+export type DemoCategory = "restaurante" | "servicii" | "auto" | "magazine" | "sanatate";
 
 export const portfolio = {
   label: "Portofoliu",
-  title: "Rezultate reale, prezentate *transparent*.",
-  intro:
-    "Aici vor apărea studii de caz reale. Fără cifre exagerate și fără recenzii inventate.",
+  title: "Site-uri *realizate*.",
+  intro: "Exemple de site-uri pentru diferite tipuri de afaceri. Toate sunt demonstrative, cu firme fictive.",
+  filterLabel: "Filtrează după tipul afacerii",
+  allLabel: "Toate",
+  categories: [
+    { id: "restaurante" as DemoCategory, label: "Restaurante și cafenele" },
+    { id: "servicii" as DemoCategory, label: "Servicii" },
+    { id: "auto" as DemoCategory, label: "Auto" },
+    { id: "magazine" as DemoCategory, label: "Magazine online" },
+    { id: "sanatate" as DemoCategory, label: "Sănătate și frumusețe" },
+  ],
+  cta: "Vezi demo",
+  /** Textul alternativ al capturii: „{name}”, „{type}” se înlocuiesc. */
+  alt: "Captură din site-ul demo {name}, {type}",
   /**
-   * Când ai primele studii de caz, adaugă-le aici. Cât timp lista e goală,
-   * pe site apare blocul „Primele studii de caz apar în curând”.
-   * Exemplu de element:
-   * { business: "Cafeneaua X", city: "Galați", problem: "...", work: "...", result: "..." }
+   * Site-urile demo, în ordinea de pe pagină. Capturile stau în public/images/portfolio
+   * (desktop 1200 × 750, mobil 480 × 1039, WebP).
    */
-  cases: [] as {
-    business: string;
-    city: string;
-    problem: string;
-    work: string;
-    result: string;
-  }[],
+  demos: [
+    {
+      id: "strada-grill-demo",
+      name: "Strada Grill",
+      type: "Fast food",
+      category: "restaurante" as DemoCategory,
+      description: "Meniu cu prețuri și comenzi direct pe WhatsApp.",
+      tags: ["Restaurant", "Comenzi pe WhatsApp"],
+      href: "https://manolacheioan.github.io/strada-grill-demo/",
+      desktop: "/images/portfolio/strada-grill-demo-desktop.webp",
+      mobile: "/images/portfolio/strada-grill-demo-mobile.webp",
+    },
+    {
+      id: "akropolis",
+      name: "Akropolis",
+      type: "Tavernă grecească",
+      category: "restaurante" as DemoCategory,
+      description: "Meniu cu coș, iar comanda pleacă într-un singur mesaj pe WhatsApp.",
+      tags: ["Restaurant", "Comenzi pe WhatsApp"],
+      href: "https://manolacheioan.github.io/akropolis/",
+      desktop: "/images/portfolio/akropolis-desktop.webp",
+      mobile: "/images/portfolio/akropolis-mobile.webp",
+    },
+    {
+      id: "conacul-brumarel-demo",
+      name: "Conacul Brumărel",
+      type: "Restaurant cu cazare",
+      category: "restaurante" as DemoCategory,
+      description: "Restaurant, camere de cazare și evenimente, pe aceeași pagină.",
+      tags: ["Restaurant", "Cazare"],
+      href: "https://manolacheioan.github.io/conacul-brumarel-demo/",
+      desktop: "/images/portfolio/conacul-brumarel-demo-desktop.webp",
+      mobile: "/images/portfolio/conacul-brumarel-demo-mobile.webp",
+    },
+    {
+      id: "aurelia-evenimente-demo",
+      name: "Restaurant Aurelia",
+      type: "Restaurant și sală de evenimente",
+      category: "restaurante" as DemoCategory,
+      description: "Nunți și botezuri: verifici data liberă și ceri ofertă.",
+      tags: ["Restaurant", "Evenimente"],
+      href: "https://manolacheioan.github.io/aurelia-evenimente-demo/",
+      desktop: "/images/portfolio/aurelia-evenimente-demo-desktop.webp",
+      mobile: "/images/portfolio/aurelia-evenimente-demo-mobile.webp",
+    },
+    {
+      id: "notariat-demo",
+      name: "Birou Notarial Avalon",
+      type: "Birou notarial",
+      category: "servicii" as DemoCategory,
+      description: "Actele necesare, explicate pe înțeles, și programare online.",
+      tags: ["Programări online"],
+      href: "https://manolacheioan.github.io/notariat-demo/",
+      desktop: "/images/portfolio/notariat-demo-desktop.webp",
+      mobile: "/images/portfolio/notariat-demo-mobile.webp",
+    },
+    {
+      id: "birou-notarial-cervin",
+      name: "Birou Notarial Cervin",
+      type: "Birou notarial",
+      category: "servicii" as DemoCategory,
+      description: "Listă de documente, estimator de taxe și pașii fiecărei proceduri.",
+      tags: ["Calculator", "Programări online"],
+      href: "https://manolacheioan.github.io/birou-notarial-cervin/",
+      desktop: "/images/portfolio/birou-notarial-cervin-desktop.webp",
+      mobile: "/images/portfolio/birou-notarial-cervin-mobile.webp",
+    },
+    {
+      id: "amanet-demo",
+      name: "Aurum Amanet",
+      type: "Amanet",
+      category: "servicii" as DemoCategory,
+      description: "Calculator de împrumut și produse la vânzare, cu întrebare pe WhatsApp.",
+      tags: ["Calculator", "Catalog"],
+      href: "https://manolacheioan.github.io/amanet-demo/",
+      desktop: "/images/portfolio/amanet-demo-desktop.webp",
+      mobile: "/images/portfolio/amanet-demo-mobile.webp",
+    },
+    {
+      id: "termopane-demo",
+      name: "ClarView",
+      type: "Termopane",
+      category: "servicii" as DemoCategory,
+      description: "Configurator de ferestre și cerere de ofertă cu măsurători gratuite.",
+      tags: ["Configurator", "Cerere de ofertă"],
+      href: "https://manolacheioan.github.io/termopane-demo/",
+      desktop: "/images/portfolio/termopane-demo-desktop.webp",
+      mobile: "/images/portfolio/termopane-demo-mobile.webp",
+    },
+    {
+      id: "clubul-curiosilor",
+      name: "Clubul Curioșilor",
+      type: "Centru educațional pentru copii",
+      category: "servicii" as DemoCategory,
+      description: "Programe ca misiuni, filtre, tabere și înscriere online.",
+      tags: ["Înscriere online"],
+      href: "https://manolacheioan.github.io/clubul-curiosilor/",
+      desktop: "/images/portfolio/clubul-curiosilor-desktop.webp",
+      mobile: "/images/portfolio/clubul-curiosilor-mobile.webp",
+    },
+    {
+      id: "scoala-soferi-demo",
+      name: "Volan Academy",
+      type: "Școală de șoferi",
+      category: "auto" as DemoCategory,
+      description: "Categorii, prețuri, pașii spre permis și înscriere online.",
+      tags: ["Înscriere online"],
+      href: "https://manolacheioan.github.io/scoala-soferi-demo/",
+      desktop: "/images/portfolio/scoala-soferi-demo-desktop.webp",
+      mobile: "/images/portfolio/scoala-soferi-demo-mobile.webp",
+    },
+    {
+      id: "parc-auto-demo",
+      name: "DriveLine Auto",
+      type: "Parc auto",
+      category: "auto" as DemoCategory,
+      description: "Mașini rulate cu filtre după marcă, buget și caroserie.",
+      tags: ["Catalog", "Filtre"],
+      href: "https://manolacheioan.github.io/parc-auto-demo/",
+      desktop: "/images/portfolio/parc-auto-demo-desktop.webp",
+      mobile: "/images/portfolio/parc-auto-demo-mobile.webp",
+    },
+    {
+      id: "service-auto-demo",
+      name: "MotorPro",
+      type: "Service auto",
+      category: "auto" as DemoCategory,
+      description: "Diagnoză, reparații și ITP, cu programare online.",
+      tags: ["Programări online"],
+      href: "https://manolacheioan.github.io/service-auto-demo/",
+      desktop: "/images/portfolio/service-auto-demo-desktop.webp",
+      mobile: "/images/portfolio/service-auto-demo-mobile.webp",
+    },
+    {
+      id: "materiale-demo",
+      name: "Temelia",
+      type: "Materiale de construcții",
+      category: "magazine" as DemoCategory,
+      description: "Catalog cu căutare, categorii și pagini de produs cu variante.",
+      tags: ["Magazin online", "Catalog"],
+      href: "https://manolacheioan.github.io/materiale-demo/",
+      desktop: "/images/portfolio/materiale-demo-desktop.webp",
+      mobile: "/images/portfolio/materiale-demo-mobile.webp",
+    },
+    {
+      id: "puisor-shop-demo",
+      name: "Puișor",
+      type: "Magazin pentru copii",
+      category: "magazine" as DemoCategory,
+      description: "Jucării, hăinuțe și cadouri, cu coș și liste de cadouri.",
+      tags: ["Magazin online"],
+      href: "https://manolacheioan.github.io/puisor-shop-demo/",
+      desktop: "/images/portfolio/puisor-shop-demo-desktop.webp",
+      mobile: "/images/portfolio/puisor-shop-demo-mobile.webp",
+    },
+    {
+      id: "dental-clinic-website",
+      name: "Zâmbet Mare",
+      type: "Clinică stomatologică",
+      category: "sanatate" as DemoCategory,
+      description: "Servicii pentru toată familia, prețuri și programare.",
+      tags: ["Programări online"],
+      href: "https://manolacheioan.github.io/dental-clinic-website/",
+      desktop: "/images/portfolio/dental-clinic-website-desktop.webp",
+      mobile: "/images/portfolio/dental-clinic-website-mobile.webp",
+    },
+    {
+      id: "atelierul-suvitelor",
+      name: "Atelierul Șuvițelor",
+      type: "Salon și frizerie",
+      category: "sanatate" as DemoCategory,
+      description: "Programare cu orele libere ale fiecărui specialist.",
+      tags: ["Programări online"],
+      href: "https://manolacheioan.github.io/atelierul-suvitelor/",
+      desktop: "/images/portfolio/atelierul-suvitelor-desktop.webp",
+      mobile: "/images/portfolio/atelierul-suvitelor-mobile.webp",
+    },
+    {
+      id: "salon-demo",
+      name: "Studio Lumen",
+      type: "Salon de înfrumusețare",
+      category: "sanatate" as DemoCategory,
+      description: "Servicii, galerie, echipă și oferte, în două teme.",
+      tags: ["Programări online", "Galerie"],
+      href: "https://manolacheioan.github.io/salon-demo/",
+      desktop: "/images/portfolio/salon-demo-desktop.webp",
+      mobile: "/images/portfolio/salon-demo-mobile.webp",
+    },
+    {
+      id: "respiro",
+      name: "Respiro",
+      type: "Studio de masaj",
+      category: "sanatate" as DemoCategory,
+      description: "Servicii cu prețuri, card cadou de tipărit și ghid de respirație.",
+      tags: ["Card cadou", "Programări online"],
+      href: "https://manolacheioan.github.io/respiro/",
+      desktop: "/images/portfolio/respiro-desktop.webp",
+      mobile: "/images/portfolio/respiro-mobile.webp",
+    },
+    {
+      id: "forja-fitness-demo",
+      name: "Forja Fitness",
+      type: "Sală de fitness",
+      category: "sanatate" as DemoCategory,
+      description: "Abonamente, program și probă gratuită.",
+      tags: ["Abonamente"],
+      href: "https://manolacheioan.github.io/forja-fitness-demo/",
+      desktop: "/images/portfolio/forja-fitness-demo-desktop.webp",
+      mobile: "/images/portfolio/forja-fitness-demo-mobile.webp",
+    },
+  ],
   comingSoon: {
     title: "Primele studii de caz apar *în curând*.",
     text: "Afacerea ta poate fi unul dintre primele studii de caz.",
     cta: "Programează o discuție",
   },
-  template: {
-    heading: "Studiu de caz 01",
-    fields: ["Afacerea", "Provocarea", "Soluția", "Rezultatul"],
-    placeholder: "în pregătire",
-  },
-  caseLabels: { problem: "Provocarea", work: "Soluția", result: "Rezultatul" },
 };
 
 /* ───────────── Despre mine ───────────── */
@@ -907,7 +1119,7 @@ export function plain(text: string) {
  *   singure la capăt de rând: se leagă de cuvântul următor („le aleg”, „15 minute”).
  * Adresele, linkurile și căile de fișiere rămân neatinse.
  */
-const SKIP = new Set(["href", "url", "email", "whatsapp", "phone", "photo", "id", "art"]);
+const SKIP = new Set(["href", "url", "email", "whatsapp", "phone", "photo", "id", "art", "desktop", "mobile", "category"]);
 const NO_BREAK_HYPHEN = "‑";
 const NO_BREAK_SPACE = " ";
 const keepTogether = (s: string) =>

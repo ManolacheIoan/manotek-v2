@@ -35,6 +35,9 @@ export function Hero() {
             <Button href={`/${hero.secondaryHref}`} variant="outline">
               {hero.secondaryCta}
             </Button>
+            <Button href={`/${hero.portfolioHref}`} variant="outline">
+              {hero.portfolioCta}
+            </Button>
           </div>
         </div>
 

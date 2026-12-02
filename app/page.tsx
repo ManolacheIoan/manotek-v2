@@ -22,11 +22,11 @@ export default function Home() {
         <Manifest />
         <Problems />
         <Services />
+        <Portfolio />
         <Method />
         <Process />
         <Pricing />
         <ItServices />
-        <Portfolio />
         <About />
         <Faq />
         <Contact />

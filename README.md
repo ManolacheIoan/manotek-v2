@@ -55,7 +55,7 @@ Fișierul e împărțit pe blocuri, în ordinea de pe pagină:
 | `steps` | Procesul în patru pași |
 | `prices`, `pricing` | Prețurile (`prices`, doar numere) și pachetele: site-uri, pachete lunare, servicii individuale |
 | `itServices` | Secțiunea „Servicii IT pentru firme” (prețurile în `prices.it`) |
-| `portfolio` | Studiile de caz (lista `cases`) |
+| `portfolio` | Site-urile demo (lista `demos`, capturi în `public/images/portfolio`) și categoriile pentru filtre |
 | `about` | Despre tine și fotografia |
 | `faq` | Întrebările frecvente |
 | `contact` | Titlul final și textele formularului |

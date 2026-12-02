@@ -442,3 +442,14 @@ html.lenis body {
     display: none !important;
   }
 }
+
+/* Portofoliu: grila reapare ușor când schimbi filtrul */
+@keyframes pf-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.pf-in {
+  animation: pf-in 0.7s var(--ease-premium) both;
+}
