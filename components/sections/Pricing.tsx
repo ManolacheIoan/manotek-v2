@@ -12,7 +12,7 @@ import { TextLink } from "../ui/TextLink";
 import { StairText } from "../ui/StairText";
 
 /** Fiecare bloc din panou iese repede și intră decalat, cu `delay`. */
-const rise = (reduce: boolean, delay: number) => ({
+export const rise = (reduce: boolean, delay: number) => ({
   hide: { opacity: 0, y: 24, transition: reduce ? { duration: 0 } : { duration: 0.35, ease: EASE } },
   show: { opacity: 1, y: 0, transition: reduce ? { duration: 0 } : { duration: 0.8, ease: EASE, delay } },
 });
@@ -28,6 +28,7 @@ function PriceTag({ price, rec, className = "" }: { price: Price; rec?: boolean;
     <p className={`flex items-baseline gap-x-2.5 whitespace-nowrap ${className}`}>
       <span className={`font-serif text-[clamp(2.5rem,1.6rem+2.4vw,4.25rem)] leading-none tracking-[-0.03em] ${rec ? "font-normal" : "font-light"}`}>
         {formatLei(price.amount)}
+        {price.max ? `–${formatLei(price.max)}` : null}
       </span>
       <span className="text-body">{unit(price)}</span>
     </p>
@@ -90,7 +91,7 @@ function PlanDetails({ plan, rec, rule = "all" }: { plan: Plan; rec?: boolean; r
   );
 }
 
-function PlanColumn({
+export function PlanColumn({
   plan,
   index,
   reduce,

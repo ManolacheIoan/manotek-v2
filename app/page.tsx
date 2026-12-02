@@ -4,6 +4,7 @@ import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
+import { ItServices } from "@/components/sections/ItServices";
 import { Manifest } from "@/components/sections/Manifest";
 import { Method } from "@/components/sections/Method";
 import { Portfolio } from "@/components/sections/Portfolio";
@@ -24,6 +25,7 @@ export default function Home() {
         <Method />
         <Process />
         <Pricing />
+        <ItServices />
         <Portfolio />
         <About />
         <Faq />

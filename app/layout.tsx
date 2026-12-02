@@ -76,6 +76,7 @@ const jsonLd = {
     "Administrare social media",
     "Video și foto de prezentare",
     "Campanii și oferte",
+    "Servicii IT pentru firme: email profesional, suport IT, raport lunar",
     "Magazine online și aplicații la comandă",
     "Mentenanță și monitorizare site-uri",
   ],

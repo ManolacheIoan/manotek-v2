@@ -54,6 +54,7 @@ Fișierul e împărțit pe blocuri, în ordinea de pe pagină:
 | `method` | Bucla obiceiului și cele cinci principii |
 | `steps` | Procesul în patru pași |
 | `prices`, `pricing` | Prețurile (`prices`, doar numere) și pachetele: site-uri, pachete lunare, servicii individuale |
+| `itServices` | Secțiunea „Servicii IT pentru firme” (prețurile în `prices.it`) |
 | `portfolio` | Studiile de caz (lista `cases`) |
 | `about` | Despre tine și fotografia |
 | `faq` | Întrebările frecvente |

@@ -59,6 +59,7 @@ export const nav = [
   { label: "Metoda", href: "#metoda" },
   { label: "Cum lucrăm", href: "#proces" },
   { label: "Pachete", href: "#pachete" },
+  { label: "Servicii IT", href: "#servicii-it" },
   { label: "Despre mine", href: "#despre" },
   { label: "Întrebări", href: "#intrebari" },
   { label: "Contact", href: "#contact" },
@@ -299,6 +300,12 @@ export const prices = {
   social: { posts4: 350, posts10: 750, posts15: 1000 },
   /** Clip video: unul singur și pachetul de 4 */
   video: { one: 200, four: 700 },
+  /** Servicii IT pentru firme: interval de preț (de la … până la …) */
+  it: {
+    email: { min: 150, max: 300 },
+    support: { min: 150, max: 300 },
+    report: { min: 150, max: 300 },
+  },
 };
 
 /** Termenele contractelor, folosite în pachete și în întrebările frecvente. */
@@ -325,7 +332,8 @@ export function formatLei(amount: number) {
 }
 
 /** Un preț afișat: suma și, opțional, perioada („400 lei/lună”, „200 lei/clip”). */
-export type Price = { amount: number; per?: "lună" | "clip" };
+/** `max`: preț între două valori, afișat „150–300 lei”. */
+export type Price = { amount: number; max?: number; per?: "lună" | "clip" };
 
 export type Plan = {
   /** Folosit în link (`?pachet=…`): litere mici, fără spații și fără diacritice. */
@@ -536,8 +544,59 @@ export const pricing = {
   notes: ["Prețurile sunt finale, nu se adaugă TVA.", "Pentru proiecte mai mari, cere o ofertă personalizată."],
 };
 
+/* ───────────── Servicii IT pentru firme ───────────── */
+
+export const itServices = {
+  label: "Servicii IT",
+  title: "Servicii IT pentru *firme*.",
+  intro: "Pentru firmele care nu au pe cineva care să se ocupe de partea tehnică.",
+  plans: [
+    {
+      id: "email-profesional",
+      name: "Email profesional",
+      request: "Email profesional",
+      cta: "Alege emailul profesional",
+      description: "O singură plată.",
+      price: { amount: prices.it.email.min, max: prices.it.email.max },
+      features: ["Adrese de tipul contact@firma.ro", "Configurate pe telefon și calculator"],
+    },
+    {
+      id: "suport-it",
+      name: "Suport IT",
+      request: "Suport IT",
+      cta: "Alege suportul IT",
+      description: "Abonament lunar.",
+      price: { amount: prices.it.support.min, max: prices.it.support.max, per: "lună" },
+      features: [
+        "Probleme cu emailul, Wi-Fi, imprimanta, calculatoarele și conturile",
+        "Backup la date",
+        "Configurarea dispozitivelor noi",
+      ],
+      footnote: monthlyMinNote,
+    },
+    {
+      id: "raport-lunar",
+      name: "Raport lunar",
+      request: "Raport lunar",
+      cta: "Alege raportul lunar",
+      description: "Abonament lunar.",
+      price: { amount: prices.it.report.min, max: prices.it.report.max, per: "lună" },
+      features: [
+        "Încasări și produse vândute",
+        "Comparație cu luna trecută",
+        "Ca firma să vadă ce merge și ce nu",
+      ],
+      footnote: monthlyMinNote,
+    },
+  ] as Plan[],
+  notes: pricing.notes,
+};
+
 /** Toate planurile, inclusiv variantele: pentru formular și pentru datele structurate. */
-export const pricingPlans: Plan[] = pricing.groups.flatMap((g) => (g.variant ? [...g.plans, g.variant] : g.plans));
+export const pricingPlans: Plan[] = [
+  ...pricing.groups.flatMap((g) => (g.variant ? [...g.plans, g.variant] : g.plans)),
+  ...itServices.plans,
+];
 
 /** Cel mai mic preț de pe site (pentru „de la … lei” din datele pentru Google). */
 export const lowestPrice = Math.min(
@@ -636,7 +695,7 @@ export const faq = {
       q: "Ce se întâmplă dacă vreau să renunț?",
       a: [
         `Mentenanța o poți opri oricând, cu ${notice} preaviz.`,
-        `Social media și pachetele lunare au o perioadă minimă de ${count(terms.monthlyMinMonths, "lună", "luni")}. După aceea le poți opri oricând, cu ${notice} preaviz.`,
+        `Social media, pachetele lunare, suportul IT și raportul lunar au o perioadă minimă de ${count(terms.monthlyMinMonths, "lună", "luni")}. După aceea le poți opri oricând, cu ${notice} preaviz.`,
         `Site-ul pe abonament are o perioadă minimă de ${count(terms.subscriptionMinMonths, "lună", "luni")}, iar după ${count(terms.subscriptionOwnedAfterMonths, "lună", "luni")} e al tău. Între lunile ${terms.subscriptionMinMonths} și ${terms.subscriptionOwnedAfterMonths} poți renunța cu ${notice} preaviz. Dacă vrei să păstrezi site-ul, plătești o singură dată ${buyout} pentru fiecare lună rămasă până la luna ${terms.subscriptionOwnedAfterMonths} și site-ul devine al tău. Dacă nu, site-ul se oprește, iar domeniul și conținutul lui (texte, poze) rămân ale tale.`,
         "Dacă renunți înainte de finalul perioadei minime, plătești lunile rămase din ea.",
       ],
@@ -655,6 +714,18 @@ export const faq = {
     {
       q: "Am deja site și pagini. Putem porni de la ele?",
       a: "Da. Păstrăm ce funcționează și îmbunătățim restul.",
+    },
+    {
+      q: "Ce înseamnă suportul IT lunar?",
+      a: "Mă ocup de problemele tehnice ale firmei: emailul, Wi-Fi-ul, imprimanta, calculatoarele și conturile. Fac backup la date și configurez dispozitivele noi. Tu mă anunți când apare ceva, iar eu rezolv.",
+    },
+    {
+      q: "Ce conține raportul lunar și de unde iau datele?",
+      a: "Încasările, produsele vândute și comparația cu luna trecută, ca să vezi ce merge și ce nu. Datele le iau din casa de marcat, din SmartBill sau din tabelul firmei.",
+    },
+    {
+      q: "Pot lua doar emailul profesional, fără site?",
+      a: `Da. Configurez adresele de tipul contact@firma.ro pe telefon și calculator, cu o singură plată (${formatLei(prices.it.email.min)}–${formatLei(prices.it.email.max)} lei).`,
     },
   ],
 };
@@ -864,6 +935,6 @@ function typeset(node: unknown): void {
   }
 }
 
-for (const block of [nav, header, hero, manifest, problems, services, method, steps, pricing, portfolio, about, faq, contact, auditPage, footer, notFound, privacy]) {
+for (const block of [nav, header, hero, manifest, problems, services, method, steps, pricing, itServices, portfolio, about, faq, contact, auditPage, footer, notFound, privacy]) {
   typeset(block);
 }
